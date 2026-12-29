@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At length one the modulus one is available, since there is no pair of distinct indices.",
+      "clause": "positive",
+      "conclusion": "The least element is selected from exactly the positive candidates that separate the prefix.",
+      "definitions": "The admissibility predicate conjoins positivity with separation on the finite prefix.",
+      "dependencies": "The dependency is the order on natural numbers together with the integer cast of the modulus.",
+      "hypotheses": "An admissible modulus is at least one, so integer congruence uses a nonzero modulus.",
+      "nonvacuity": "The base-three triple separates at modulus five, which passes strict positivity.",
+      "quantifiers": "Every candidate modulus ranges over the natural numbers before imposing strict positivity.",
+      "scope_and_credit": "Sun uses a positive candidate modulus in the shared definition on line six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one there is no increasing pair. At length two the unique pair uses one and two.",
+      "clause": "pairs",
+      "conclusion": "For every actual pair, the predicate excludes equality of residues at the given modulus.",
+      "definitions": "Each unordered pair in the interval is represented once in increasing order.",
+      "dependencies": "The reduction to increasing pairs uses symmetry of integer congruence.",
+      "hypotheses": "The smaller index is at least one and the larger index is at most the selected length.",
+      "nonvacuity": "The two terms at base three differ at modulus three, so the one-pair case is realizable.",
+      "quantifiers": "Both indices are universally quantified natural numbers with order restrictions applied inside the predicate.",
+      "scope_and_credit": "The prefix indices come directly from the shared source definition on line six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At base three and length three, the residues at modulus five are two, one and four.",
+      "clause": "residues",
+      "conclusion": "Noncongruence is the separation condition for the pair, with no relaxation to distinct integer values alone.",
+      "definitions": "Lean integer modular equivalence compares two signed powered terms after multiplication by two.",
+      "dependencies": "The test uses integer modular equivalence with the natural modulus cast to an integer.",
+      "hypotheses": "The strict positivity guard precedes the pairwise modular comparisons.",
+      "nonvacuity": "At modulus three two of those three terms coincide, so the predicate rejects a genuinely failing candidate.",
+      "quantifiers": "The noncongruence test is required for each increasing pair at the fixed candidate modulus.",
+      "scope_and_credit": "The source retains comparison after doubling in the shared definition, including for even moduli.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the triple at base three, checking moduli one through four rules them out and five succeeds.",
+      "clause": "minimum",
+      "conclusion": "The result denotes the exact minimum among all separators, including composite candidates.",
+      "definitions": "The least-element predicate requires membership and comparison with every member.",
+      "dependencies": "Uniqueness uses antisymmetry in the natural order and existence uses well-ordering of a nonempty set.",
+      "hypotheses": "A candidate must satisfy both the positivity test and the entire pairwise modular condition.",
+      "nonvacuity": "Admissible bases have absolute value at least three, hence a modulus larger than every nonzero pairwise difference separates the finite prefix.",
+      "quantifiers": "All positive separating candidates enter the comparison at each fixed base and length.",
+      "scope_and_credit": "Sun's least positive modulus is the shared definition in revision seventeen, line six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index one the exponent is zero and the term is two. At base negative three the next term is negative six.",
+      "clause": "terms",
+      "conclusion": "The target compares the same doubled powers as the source, including signed values for negative bases.",
+      "definitions": "Natural division by two is exact because the two consecutive factors have even product.",
+      "dependencies": "The terms use natural-index arithmetic, integer powers and an integer outer multiplier.",
+      "hypotheses": "The index restriction starts at one and the factor two multiplies the power after exponentiation.",
+      "nonvacuity": "For any admitted base the absolute values strictly grow with the increasing triangular exponents.",
+      "quantifiers": "The signed base is fixed for the selected prefix and the index runs over its positive natural positions.",
+      "scope_and_credit": "The doubled powers appear on line six. The related A392732 uses undoubled terms.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both three and negative three lie in the stated domain. The second terms have opposite signs.",
+      "clause": "sign",
+      "conclusion": "The claim retains the entire union of the two classes with the same sign-dependent sequence.",
+      "definitions": "The two integer congruence classes are represented by three and negative three modulo eight.",
+      "dependencies": "The source classes use signed integer congruence. Index and modulus remain natural numbers.",
+      "hypotheses": "The disjunction admits negative as well as positive bases and forces absolute value at least three.",
+      "nonvacuity": "For negative three at length three the terms are two, negative six and negative fifty-four and the first separator is five.",
+      "quantifiers": "The theorem universally quantifies the signed integer base before making the length-dependent claim.",
+      "scope_and_credit": "The base restrictions come from revision seventeen, line six. The range includes the absolute-value endpoint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length three is included for both three and negative three. Length two is outside this general implication at either base.",
+      "clause": "range",
+      "conclusion": "Primality is asserted starting at the absolute-value endpoint for every admitted base.",
+      "definitions": "The natural absolute value equals the magnitude used in the original integer length threshold.",
+      "dependencies": "The mathematical comparison uses natural absolute value and the standard natural order.",
+      "hypotheses": "Positivity and the weak comparison with the base magnitude are both imposed.",
+      "nonvacuity": "Every admitted base admits its absolute value as a positive endpoint and all larger lengths are allowed.",
+      "quantifiers": "After fixing a permitted integer base the theorem ranges over all natural lengths.",
+      "scope_and_credit": "Line seven states this threshold. It also records the separately derived base-three extension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At base three and the endpoint length three, the first separator five is prime.",
+      "clause": "primality",
+      "conclusion": "The unique least modulus is prime, which is stronger than existence of some prime separator.",
+      "definitions": "The witness is required to be the least separating modulus and a prime simultaneously.",
+      "dependencies": "The conclusion uses natural primality applied to the unique element of the minimum predicate.",
+      "hypotheses": "The premise includes length at least the base magnitude and the shared signed congruence condition.",
+      "nonvacuity": "An admissible base and qualifying length exist, and the finite prefix has a well-defined first separator.",
+      "quantifiers": "A modulus witness is chosen after the admissible signed base and qualifying length.",
+      "scope_and_credit": "Sun's primality question is in revision seventeen, line seven.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b8d6c3f07ac9afdffb47d20143666e18ad608c7a1c7746a27409e9d3ad3cbb77",
+  "repository": "lean4human/L4H-20261229-194459-4CCF-SunDoubledTriangularPowersPrime",
+  "reviewer_operation": "site-review-ewg4uBiXIVJf0XXH76j5VKQpfAvgRZM_YtfT542O9o8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared source lines six and seven, both public language versions and the full Lean file. The admissible signed base, positive prefix with its inclusive threshold, exact minimum over positive moduli and primality all remain explicit. Finite checks illustrate coverage without settling the general claim.",
+  "source_digest": "ec5316109d20e816ad77601becaf724097e03fbb246fd46e866b52f7f7ffa84f",
+  "target_id": "proposition"
+}
