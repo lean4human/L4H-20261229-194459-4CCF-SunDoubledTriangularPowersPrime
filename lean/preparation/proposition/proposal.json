@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "positive integer m",
+      "id": "positive",
+      "lean_fragment": "0 < m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "k = 1..n",
+      "id": "pairs",
+      "lean_fragment": "∀ i j : ℕ, 1 ≤ i → i < j → j ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "pairwise incongruent modulo m",
+      "id": "residues",
+      "lean_fragment": "¬ sunTriValue c i ≡ sunTriValue c j [ZMOD (m : ℤ)]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "least positive integer m",
+      "id": "minimum",
+      "lean_fragment": "IsLeast {d : ℕ | sunTriMod c n d} m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2*c^(k(k-1)/2)",
+      "id": "terms",
+      "lean_fragment": "2 * c ^ (k * (k - 1) / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "any integer congruent to 3 or -3 modulo 8",
+      "id": "sign",
+      "lean_fragment": "∀ c : ℤ, (c ≡ 3 [ZMOD 8] ∨ c ≡ -3 [ZMOD 8])",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n >= |c|",
+      "id": "range",
+      "lean_fragment": "0 < n → c.natAbs ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "m(c,n) is prime",
+      "id": "primality",
+      "lean_fragment": "∃ m : ℕ, sunTriLeast c n m ∧ m.Prime",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7b5d629739a9321b91125c30c70648faaad9b9ea",
+  "reading": {
+    "en": {
+      "contribution": "A prime that separates the terms need not be the least separator. The conjecture concerns the minimum over all positive moduli.",
+      "credit": "Zhi-Wei Sun stated the primality conjecture in the second revision of OEIS A392775 on January 22, 2026. The seventh revision labels it part one.",
+      "motivation": "When the length reaches the absolute value of the base, must the first successful modulus be prime?",
+      "statement": "Let $c$ be an integer with $c\\equiv 3\\pmod 8$ or $c\\equiv -3\\pmod 8$. For integers $k\\ge1$ define $T_k=k(k-1)/2$ and $u_k=2c^{T_k}$. For each positive integer $n$, let $m(c,n)$ be the least positive integer $m$ for which $u_1,\\ldots,u_n$ are pairwise incongruent modulo $m$.\n\nIs $m(c,n)$ prime for every such $c$ and every integer $n\\ge |c|$?",
+      "title": "Primality of least moduli separating doubled powers with triangular exponents"
+    },
+    "zh": {
+      "contribution": "即使能找到一个区分这些项的素数模数，仍需判断全部正模数中最小的一个是否为素数。",
+      "credit": "孙智伟于 2026 年 1 月 22 日在 OEIS A392775 第 2 版中提出素性猜想，第 7 版把它列为第一问。",
+      "motivation": "长度达到或超过底数的绝对值时，第一个符合条件的正模数是否一定是素数？",
+      "statement": "设整数 $c$ 满足 $c\\equiv 3\\pmod 8$ 或 $c\\equiv -3\\pmod 8$。对整数 $k\\ge1$，令 $T_k=k(k-1)/2$，$u_k=2c^{T_k}$。对每个正整数 $n$，记 $m(c,n)$ 为使 $u_1,\\ldots,u_n$ 模 $m$ 两两不同余的最小正整数 $m$。\n\n对每个这样的 $c$ 和每个满足 $n\\ge |c|$ 的整数 $n$，$m(c,n)$ 是否为素数？",
+      "title": "以三角数为指数的幂加倍后的最小区分模数的素性"
+    }
+  },
+  "repository": "lean4human/L4H-20261229-194459-4CCF-SunDoubledTriangularPowersPrime",
+  "review_scope": {
+    "boundary_cases": "The lower endpoint is included. The absolute value is taken before comparing the base to the positive length.",
+    "correspondence": {
+      "conclusion": "The least positive modulus exists and is prime.",
+      "correspondence": "The product of consecutive indices is even, so natural division by two gives the triangular exponent exactly. Multiplication by two is outside the power. The first term uses exponent zero. Congruence is over integers. A least element must separate the prefix and be no greater than any other positive separator. At each length there is at most one minimum.",
+      "definitions": "Take any signed integer base congruent to three or negative three modulo eight. Test all positive moduli and all increasing pairs of indices.",
+      "hypotheses": "Every admissible integer base and each length at least its absolute value.",
+      "reviewer": "site-review-ewg4uBiXIVJf0XXH76j5VKQpfAvgRZM_YtfT542O9o8",
+      "scope": "The lower endpoint is included. The absolute value is taken before comparing the base to the positive length.",
+      "source_statement": "Let $c$ be an integer with $c\\equiv 3\\pmod 8$ or $c\\equiv -3\\pmod 8$. For integers $k\\ge1$ define $T_k=k(k-1)/2$ and $u_k=2c^{T_k}$. For each positive integer $n$, let $m(c,n)$ be the least positive integer $m$ for which $u_1,\\ldots,u_n$ are pairwise incongruent modulo $m$.\n\nIs $m(c,n)$ prime for every such $c$ and every integer $n\\ge |c|$?"
+    },
+    "dependencies": "Integer powers, integer congruence, least elements of subsets of natural numbers, primality and real limits.",
+    "domains": "Take any signed integer base congruent to three or negative three modulo eight. Test all positive moduli and all increasing pairs of indices.",
+    "nonvacuity": "At base three the first three terms are two, six and fifty four. They have distinct residues modulo five.",
+    "preparer": "site-publication-7b5d629739a9321b91125c30c70648faaad9b9ea",
+    "reviewer": "site-review-ewg4uBiXIVJf0XXH76j5VKQpfAvgRZM_YtfT542O9o8",
+    "source_sha256": "ec5316109d20e816ad77601becaf724097e03fbb246fd46e866b52f7f7ffa84f",
+    "target_digest": "5dea3b61cf659e8edae967818220ea5751fee950f66297d93116d8827b02c576"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Zhi-Wei Sun, OEIS A392775, revision seventeen, lines six and seven, part one for arbitrary admissible bases.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun stated the primality conjecture in the second revision of OEIS A392775 on January 22, 2026. The seventh revision labels it part one.",
+    "revision": "7b5d629739a9321b91125c30c70648faaad9b9ea",
+    "sha256": "ec5316109d20e816ad77601becaf724097e03fbb246fd46e866b52f7f7ffa84f"
+  },
+  "source_digest": "ec5316109d20e816ad77601becaf724097e03fbb246fd46e866b52f7f7ffa84f",
+  "sources": {
+    "README.md": {
+      "sha256": "ec5316109d20e816ad77601becaf724097e03fbb246fd46e866b52f7f7ffa84f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Basic\nimport Mathlib.Data.Int.ModEq\nimport Mathlib.Order.Bounds.Defs\nimport Mathlib.Topology.Instances.Real.Lemmas\n\ndef sunTriValue (c : ℤ) (k : ℕ) : ℤ :=\n  2 * c ^ (k * (k - 1) / 2)\n\ndef sunTriMod (c : ℤ) (n m : ℕ) : Prop :=\n  0 < m ∧ ∀ i j : ℕ, 1 ≤ i → i < j → j ≤ n →\n    ¬ sunTriValue c i ≡ sunTriValue c j [ZMOD (m : ℤ)]\n\ndef sunTriLeast (c : ℤ) (n m : ℕ) : Prop :=\n  IsLeast {d : ℕ | sunTriMod c n d} m\n\ndef wishpool_target_prop : Prop :=\n  ∀ c : ℤ, (c ≡ 3 [ZMOD 8] ∨ c ≡ -3 [ZMOD 8]) →\n    ∀ n : ℕ, 0 < n → c.natAbs ≤ n →\n      ∃ m : ℕ, sunTriLeast c n m ∧ m.Prime\n",
+    "state": "preparing",
+    "target_digest": "5dea3b61cf659e8edae967818220ea5751fee950f66297d93116d8827b02c576"
+  },
+  "target_id": "proposition"
+}
